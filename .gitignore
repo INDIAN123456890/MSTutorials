@@ -1,0 +1,7 @@
+# Compiled Java files
+*.class
+bin/
+target/
+
+# IDE files
+.metadata/

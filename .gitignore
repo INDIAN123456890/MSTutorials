@@ -1,0 +1,16 @@
+# Java compiled files
+*.class
+target/
+bin/
+
+# IDE files
+.metadata/
+.settings/
+.project
+.classpath
+
+# Logs
+*.log
+
+# Environment and credentials
+.env

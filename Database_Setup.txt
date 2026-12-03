@@ -1,0 +1,154 @@
+MSTutorials – PostgreSQL Database Setup
+
+This guide explains how to create and prepare the PostgreSQL database
+required by the MSTutorials Java Swing application.
+
+1. Prerequisites
+
+-   Install PostgreSQL.
+-   Make sure the PostgreSQL server is running.
+-   Know the password you configured for the PostgreSQL postgres user.
+-   The commands below use the default PostgreSQL port (5432).
+
+2. Open the PostgreSQL command-line tool
+
+On Windows, open Command Prompt or PowerShell and run:
+
+    "C:\Program Files\PostgreSQL\19\bin\psql.exe" -U postgres
+
+If PostgreSQL is installed in a different folder or version, update the
+path to psql.exe.
+
+Enter your PostgreSQL postgres user password when prompted. The password
+is not displayed while you type it.
+
+  Security note: Do not publish your personal/local database password in
+  this repository. Use your own password when prompted, and configure
+  the same credentials locally in the application’s database connection
+  settings.
+
+3. Create the database
+
+At the psql prompt, run:
+
+    CREATE DATABASE student_db;
+
+To list the available databases:
+
+    \l
+
+Connect to the database:
+
+    \c student_db
+
+You should now be connected to student_db.
+
+4. Create the students table
+
+Run the following SQL command to create the table used to store student
+details and subject marks:
+
+    CREATE TABLE students (
+        id SERIAL PRIMARY KEY,
+        firstName VARCHAR(100) NOT NULL,
+        lastName VARCHAR(100) NOT NULL,
+        std VARCHAR(10) NOT NULL,
+        english INT NOT NULL,
+        math INT NOT NULL,
+        science INT NOT NULL,
+        soc_studies INT NOT NULL,
+        marathi INT NOT NULL,
+        hindi INT NOT NULL
+    );
+
+The id column uses SERIAL, so PostgreSQL automatically generates an ID
+when a row is inserted without an explicit ID.
+
+5. Verify the table
+
+List the tables in the currently connected database:
+
+    \dt
+
+To inspect the table structure:
+
+    \d students
+
+To view the records:
+
+    SELECT * FROM students;
+
+6. Synchronize the ID sequence (optional)
+
+Normally, PostgreSQL manages the SERIAL ID sequence automatically. If
+records have been imported with manually specified IDs, run the
+following query to synchronize the sequence with the current maximum ID:
+
+    SELECT setval(
+        pg_get_serial_sequence('students', 'id'),
+        COALESCE((SELECT MAX(id) FROM students), 1),
+        EXISTS (SELECT 1 FROM students)
+    );
+
+7. Clear all student records (optional)
+
+Warning: This permanently deletes every row in students. It does not
+delete the table itself.
+
+If you intentionally want to clear the table and restart generated IDs
+from 1, run:
+
+    TRUNCATE TABLE students RESTART IDENTITY;
+
+8. Configure the Java application
+
+The application connects to PostgreSQL through JDBC. Check the database
+connection settings in the project’s DatabaseConnection.java file and
+make sure they match your local PostgreSQL setup.
+
+Typical connection values are:
+
+-   Database: student_db
+-   Host: localhost
+-   Port: 5432
+-   Username: postgres
+-   Password: the password configured for your local PostgreSQL
+    installation
+-   JDBC URL: jdbc:postgresql://localhost:5432/student_db
+
+Do not commit real passwords or other private credentials to GitHub. If
+the project currently stores credentials directly in source code,
+replace them with your own local values and avoid pushing those values
+to the public repository.
+
+9. Quick setup command sequence
+
+After opening psql and connecting as postgres, you can run:
+
+    CREATE DATABASE student_db;
+    \c student_db
+
+    CREATE TABLE students (
+        id SERIAL PRIMARY KEY,
+        firstName VARCHAR(100) NOT NULL,
+        lastName VARCHAR(100) NOT NULL,
+        std VARCHAR(10) NOT NULL,
+        english INT NOT NULL,
+        math INT NOT NULL,
+        science INT NOT NULL,
+        soc_studies INT NOT NULL,
+        marathi INT NOT NULL,
+        hindi INT NOT NULL
+    );
+
+    \dt
+
+If the database or table already exists, PostgreSQL will report an error
+for the corresponding CREATE command. Do not rerun the creation commands
+blindly on an existing database.
+
+------------------------------------------------------------------------
+
+Project: MSTutorials
+Database: PostgreSQL
+Table: students

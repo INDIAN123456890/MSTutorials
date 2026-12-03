@@ -78,6 +78,7 @@ MSTutorials/
 ├── .classpath
 ├── .gitignore
 ├── .project
+├── Database_Setup.txt
 ├── pom.xml
 └── README.md
 ```

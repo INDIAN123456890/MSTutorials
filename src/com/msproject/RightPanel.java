@@ -1,27 +1,30 @@
 package com.msproject;
 
 import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.sql.ResultSet;
-import java.sql.ResultSetMetaData;
-import java.util.ArrayList;
-import java.util.List;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import javax.swing.JMenuItem;
-import javax.swing.JPopupMenu;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.regex.Pattern;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JPopupMenu;
 import javax.swing.JScrollPane;
-import javax.swing.JTabbedPane;
 import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.RowFilter;
 import javax.swing.border.Border;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
 
-public class RightPanel extends JPanel implements buttonClickListener {
+public class RightPanel extends JPanel implements buttonClickListener,RowFilterInterface {
 	
 //	private static final long serialVersionUID = 1L;
 	private JTable dataTable;
@@ -36,7 +39,12 @@ public class RightPanel extends JPanel implements buttonClickListener {
 	private List<TableData> newStudents = new ArrayList<>();
 	private JButton deleteDatabase;
 	private List<Integer> pendingDeleteIds = new ArrayList<>();
-//
+	private JPanel mainSouth;
+	private JPanel search;
+	private JTextField searchBar;
+	private ManageTableSorter mts;
+	private TableRowSorter<DefaultTableModel> sorter; 
+	
 	public RightPanel() {
 		
 		RightPanelSettings();
@@ -46,6 +54,7 @@ public class RightPanel extends JPanel implements buttonClickListener {
 		setDisplayButton(di);
 		setClearButton();
 		setDeleteDatabaseButton();
+		
 	}
 	
 	private void RightPanelSettings() {
@@ -65,22 +74,53 @@ public class RightPanel extends JPanel implements buttonClickListener {
 		
 		model = new DefaultTableModel(columns, 0);
 		dataTable = new JTable(model);
+		
 		addDeleteFeature();
+		
+		mainSouth = new JPanel(new BorderLayout());
+		search = new JPanel(new FlowLayout(FlowLayout.LEFT));
+		searchBar = new JTextField(10);
+        search.add(new JLabel("Search for a record:"));
+		search.add(searchBar);
+		manageRowSorter(model);
 		add(new JScrollPane(dataTable), BorderLayout.CENTER);
 		
 		bottomBar = new JPanel(new FlowLayout(FlowLayout.CENTER));
-		add(bottomBar, BorderLayout.SOUTH);
+//		add(bottomBar, BorderLayout.SOUTH);
 		submitDatabase = new JButton("Save to Database!");
 		displayDatabase = new JButton("Display the Database!");
 		clearTable = new JButton("Clear the table");
 		deleteDatabase = new JButton("Apply Database Deletions");
-
+		
 		bottomBar.add(deleteDatabase);
 		deleteDatabase.setEnabled(false);
 		
 		bottomBar.add(submitDatabase);
 		bottomBar.add(displayDatabase);
 		bottomBar.add(clearTable);
+		
+		mainSouth.add(search, BorderLayout.WEST);
+		mainSouth.add(bottomBar, BorderLayout.CENTER);
+		mainSouth.setPreferredSize(new Dimension(50, 60));
+		setMainSouthBorder(mainSouth);
+		
+		add(mainSouth, BorderLayout.SOUTH);
+		
+	}
+	
+	private void manageRowSorter(DefaultTableModel model) {
+		
+		sorter = new TableRowSorter<>(model);
+		dataTable.setRowSorter(sorter);
+		
+		searchBar.getDocument().addDocumentListener(new ManageTableSorter(this));
+		
+	}
+	private void setMainSouthBorder(JPanel mainSouth) {
+		
+		Border outerBorder = BorderFactory.createRaisedSoftBevelBorder();
+		Border setBorder = BorderFactory.createEmptyBorder(8,2,2,2);
+		mainSouth.setBorder(BorderFactory.createCompoundBorder(outerBorder, setBorder));
 		
 	}
 	
@@ -112,6 +152,10 @@ public class RightPanel extends JPanel implements buttonClickListener {
 	
 	}
 	
+	public JTable getDataTable() {
+		return this.dataTable;
+	}
+
 	private void submitDatabase(DatabaseInterface di) {
 		
 //		try {
@@ -141,9 +185,7 @@ public class RightPanel extends JPanel implements buttonClickListener {
 //		}
 		
 		if (newStudents.isEmpty()) {
-	        JOptionPane.showMessageDialog(
-	            this, "No new records to save!"
-	        );
+	        JOptionPane.showMessageDialog(this, "No new records to save!");
 	        return;
 	    }
 
@@ -151,20 +193,15 @@ public class RightPanel extends JPanel implements buttonClickListener {
 
 	        boolean saved = di.insert(newStudents);
 	        if (saved) {
+	        	
 	            newStudents.clear();
-	            
-	            JOptionPane.showMessageDialog(
-	                this, "Records saved successfully!"
-	            );
+	            JOptionPane.showMessageDialog(this, "Records saved successfully!");
 	            
 //	            Reload actual database records and IDs
 	            di.display(model);
 
 	        } else {
-
-	            JOptionPane.showMessageDialog(
-	                this, "Unable to save records!"
-	            );
+	            JOptionPane.showMessageDialog(this, "Unable to save records!");
 	        }
 
 	    } catch (Exception ex) {
@@ -325,7 +362,18 @@ public class RightPanel extends JPanel implements buttonClickListener {
 	    });
 	}
 
-	
+	@Override
+	public void applyFilter(String text) {
+		// TODO Auto-generated method stub
+		
+		if (text.trim().isEmpty()) {
+	        sorter.setRowFilter(null);
+	    } else {
+	        sorter.setRowFilter(RowFilter.regexFilter("(?i)" + Pattern.quote(text)));
+	    }
+		
+	}
+
 //	public void setRightPanelVisible(boolean selection) {
 //		setVisible(selection);
 //		if(getParent() != null) {

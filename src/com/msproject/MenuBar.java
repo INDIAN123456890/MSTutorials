@@ -20,22 +20,29 @@ import javax.swing.KeyStroke;
 import javax.swing.UIManager;
 import javax.swing.border.Border;
 
+import com.msproject.customization.ThemeColors;
+import com.msproject.customization.ThemeManager;
+
 public class MenuBar extends JMenuBar implements DisplayControls{
 
 	private JMenu dispBut;
 	private JMenu dashBut;
+	private JMenu settings;
 	private RefreshDashboard rd;
 	private TableExporterInterface tei;
 	private static JCheckBoxMenuItem leftSideEnabler;
 	private static JCheckBoxMenuItem tableEnabler; 
 	private static JCheckBoxMenuItem graphEnabler;
+	private static JCheckBoxMenuItem darkMode;
 	private static JMenuItem refresh;
 	private static JMenuItem export;
 	private RightPanel rp;
 	private int previousDividerLocation = 280;
 	private int result;
+	private ThemeManager tm;
 	
-	public MenuBar() {
+	public MenuBar(ThemeManager tm) {
+		this.tm = tm;
 		MenuBarSettings();
 		addMenus();
 	}
@@ -47,7 +54,7 @@ public class MenuBar extends JMenuBar implements DisplayControls{
 		dim.height = 45;
 		setPreferredSize(dim);
 		Border outerBorder = BorderFactory.createTitledBorder("Menu Bar");
-		Border innerBorder = BorderFactory.createEmptyBorder(0,3,1,3);
+		Border innerBorder = BorderFactory.createEmptyBorder(0,3,5,3);
 		setBorder(BorderFactory.createCompoundBorder(outerBorder, innerBorder));
 		
 	}
@@ -56,7 +63,9 @@ public class MenuBar extends JMenuBar implements DisplayControls{
 		
 		dispBut = new JMenu("Display");
 		dashBut = new JMenu("Dashboard/Export");
+		settings = new JMenu("UI Settings");
 		
+		// Dashboard/Export implementations
 		refresh = new JMenuItem("Refresh the Dashboard!");
 		export = new JMenuItem("Export the Student Record!");
 //		refresh.setMnemonic(KeyEvent.VK_R);
@@ -101,6 +110,7 @@ public class MenuBar extends JMenuBar implements DisplayControls{
 			}
 		});
 		
+		// Display Implementations
 		leftSideEnabler = new JCheckBoxMenuItem("Disable Data Insertion");
 		tableEnabler = new JCheckBoxMenuItem("Disable Tabular Data");
 		graphEnabler = new JCheckBoxMenuItem("Disable Graphical Data");
@@ -110,8 +120,17 @@ public class MenuBar extends JMenuBar implements DisplayControls{
 		dispBut.add(graphEnabler);
 		UIManager.put("CheckBoxMenuItem.doNotCloseOnMouseClick", true);
 		
+		// UI Settings Implementations
+		darkMode = new JCheckBoxMenuItem("Enable Dark Mode");
+		darkMode.addActionListener(e -> {
+			tm.setDarkMode(darkMode.isSelected());
+		});
+		settings.add(darkMode);
+		
+		// Adding all the Menu's
 		add(dispBut);
 		add(dashBut);
+		add(settings);
 		
 	}
 	

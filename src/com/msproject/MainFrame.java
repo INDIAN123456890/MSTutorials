@@ -2,15 +2,17 @@ package com.msproject;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
-import java.awt.ScrollPane;
 
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
+import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JSplitPane;
 import javax.swing.JTabbedPane;
 
-import org.jfree.chart.ui.HorizontalAlignment;
+import com.msproject.chatbot.ChatbotLauncher;
+import com.msproject.customization.ThemeColors;
+import com.msproject.customization.ThemeManager;
 
 public class MainFrame extends JFrame {
 	
@@ -21,17 +23,22 @@ public class MainFrame extends JFrame {
 //	private RefreshDashboard rd;
 	private DashboardPanel dp;
 //	private TableExporterInterface tei;
+	private ThemeManager tm;
 	private TableImageExporter tie;
 	private JTabbedPane tabbedPane;
 	private JSplitPane split;
 	private JScrollPane scroll;
+	private ChatbotLauncher chatbotLauncher;
 	
 	public MainFrame() {
 		
 		super("MSTutorials");
+		tm = new ThemeManager(new ThemeColors());
+		tm.setDarkMode(false);
 		frameSettings();
 		setIcon();
 		addComponents();
+		setVisible(true);
 		
 	}
 	
@@ -41,7 +48,7 @@ public class MainFrame extends JFrame {
 		dim.width = 1400;
 		dim.height = 720;
 		setSize(dim);
-		setVisible(true);
+//		setVisible(true);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setLayout(new BorderLayout());
 	}
@@ -58,7 +65,7 @@ public class MainFrame extends JFrame {
 		leftSide = new LeftPanel();
 		rightSide = new RightPanel();
 		dp = new DashboardPanel();
-		menu = new MenuBar();
+		menu = new MenuBar(tm);
 		tie = new TableImageExporter();
 		
 		menu.setRefreshDashboard(dp);
@@ -76,8 +83,15 @@ public class MainFrame extends JFrame {
 		menu.setDisplayControls(split, scroll, leftSide, tabbedPane, rightSide, dp);
 		
 //		add(scroll, BorderLayout.WEST);
-		add(split, BorderLayout.CENTER);
-		add(menu, BorderLayout.NORTH);
+//		add(split, BorderLayout.CENTER);
+//		add(menu, BorderLayout.NORTH);
+		
+		JPanel appContent = new JPanel(new BorderLayout());
+		appContent.add(split, BorderLayout.CENTER);
+		appContent.add(menu, BorderLayout.NORTH);
+		
+		chatbotLauncher = new ChatbotLauncher(appContent);
+		setContentPane(chatbotLauncher);
 		
 	}
 	

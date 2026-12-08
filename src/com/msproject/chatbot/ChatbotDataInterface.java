@@ -8,7 +8,7 @@ public interface ChatbotDataInterface {
 	
 	public int getStudentCount();
 	public List<TableData> getTopStudents(int limit);
-	public TableData getTopper();
+	public List<TableData> getTopperByStandard();
 	public List<TableData> getFailedStudents();
 	public double getSubjectAverage(String subject);
 	public List<TableData> getStudentsByStandard(String standard);

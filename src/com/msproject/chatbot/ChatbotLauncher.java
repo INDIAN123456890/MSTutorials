@@ -1,7 +1,6 @@
 package com.msproject.chatbot;
 
 import java.awt.Color;
-import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Insets;
 
@@ -9,6 +8,9 @@ import javax.swing.JButton;
 import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
+
+import com.msproject.DatabaseAnalytics;
+import com.msproject.DatabaseAnalyticsInterface;
 
 public class ChatbotLauncher extends JLayeredPane{
 	
@@ -18,6 +20,8 @@ public class ChatbotLauncher extends JLayeredPane{
 	private ChatbotController chatbotController;
 	private IntentRecognizer ir;
 	private ChatbotService service;
+	private DatabaseAnalyticsInterface analytics;
+	private ChatbotDataInterface data;
 	
 	public ChatbotLauncher(JPanel content) {
 		
@@ -27,7 +31,9 @@ public class ChatbotLauncher extends JLayeredPane{
 		// Connecting Chatbot Parts
 		chatbotPanel = new ChatbotPanel();
 		ir = new IntentRecognizer();
-		service = new ChatbotService(ir);
+		analytics = new DatabaseAnalytics();
+		data = new ChatbotData(analytics);
+		service = new ChatbotService(ir,data);
 		chatbotController = new ChatbotController(chatbotPanel, service);
 		chatbotPanel.setVisible(false);
 		

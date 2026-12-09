@@ -1,87 +1,91 @@
 # Student Management System
 
-A desktop-based **Student Management System** built using **Java Swing, PostgreSQL, and Maven**. The application provides an interactive interface for managing student records, storing academic information, filtering data, exporting reports, and analyzing academic performance through graphical dashboards. It also includes a chatbot interface for querying student information using natural-language-style questions.
+A Java Swing-based desktop application for managing student records, storing academic information, and analysing student performance. Built with PostgreSQL, JDBC, and Maven, it features interactive dashboards, real-time search and filtering, a chatbot, and student report generation.
 
 ## Features
 
 ### 1. Student Data Management
 - Add student details, including first name, last name, standard, and subject-wise marks.
-- Display student records in a structured `JTable`.
-- Insert and retrieve student records directly from PostgreSQL.
-- Delete student records.
+- Display student records using `JTable`.
+- Insert and retrieve records from PostgreSQL.
+- Delete individual student records.
 - Clear table data with confirmation dialogs.
+- Track pending database deletions.
 
 ### 2. Database Integration
 - PostgreSQL connectivity using JDBC.
 - Prepared statements for database operations.
-- Separate database interfaces and implementation classes.
+- Separate interfaces and implementation classes.
 - Dedicated database operations for student records and analytics.
 - Centralized database connection management.
 
 ### 3. Interactive Dashboard & Analytics
-- Dynamic dashboard displaying the total number of students.
-- Identification of top-performing students.
-- Topper percentage calculation and multiple-topper analysis.
-- Subject-wise average marks analysis.
-- Pass vs. Fail student distribution.
-- Graphical data visualization using JFreeChart.
-- Dashboard refresh functionality.
+- Display total student count.
+- Identify top-performing students.
+- Calculate topper percentages and handle multiple toppers.
+- Analyse subject-wise average marks.
+- Visualize pass/fail student distribution.
+- Generate graphical visualizations using JFreeChart.
+- Refresh dashboard data dynamically.
 
 ### 4. Dynamic Display Controls
-- Menu bar with checkbox-based display controls.
+- Menu-based checkbox controls.
 - Show or hide the student data insertion panel.
-- Independently control the visibility of tabular and graphical views.
-- Draggable split-pane divider to resize application panels.
+- Independently control tabular and graphical views.
+- Resizable split-pane divider.
 - Keyboard shortcut for dashboard refresh.
 
 ### 5. Student Search & Filtering
-- Real-time student record filtering using `DocumentListener`.
-- Search records dynamically without modifying the database.
-- Integrated table sorting and filtering using `TableRowSorter`.
-- Search across student information displayed in the table.
+- Real-time filtering using `DocumentListener`.
+- Search student records without modifying database data.
+- Table sorting and filtering using `TableRowSorter`.
+- Search across displayed student information.
 
 ### 6. Student Data Export
-- Export student table data as a PNG image.
-- Include table headers and columns in the exported image.
-- Save reports using a file chooser.
-- Export the currently displayed table data.
+- Export student table data as PNG images.
+- Include table headers and selected columns in exports.
+- Export currently displayed table data, including filtered records.
+- Save exported images using `JFileChooser`.
 
 ### 7. Chatbot Integration
-- Dedicated chatbot interface integrated into the desktop application.
-- Floating chatbot launcher for opening and closing the chatbot panel.
-- Separation of chatbot UI, controller, service, and data-access responsibilities.
-- Intent recognition for processing student-related queries.
+- Dedicated chatbot interface integrated into the application.
+- Floating chatbot launcher.
+- Separate UI, controller, service, and data-access components.
+- Intent recognition for student-related queries.
 - Retrieve student count and top-performing students.
 - Identify failed students.
 - Retrieve toppers by standard.
 - Calculate subject-wise averages.
 - Search for individual student records.
-- Generate dashboard summaries from database analytics.
+- Generate dashboard summaries through database analytics.
 
-### 8. Student Report Card Generator *(In Development)*
-- JasperReports integration for report generation.
-- Planned individual student report cards.
-- Planned subject-wise marks, total marks, percentage, and result.
-- Planned PDF export and printing functionality.
+### 8. Student Report Card Generator
+- JasperReports 7.0.8 integration.
+- Generate individual student report cards.
+- Display student details and subject-wise marks.
+- Calculate total marks and percentage.
+- Determine grades and pass/fail results.
+- Export report cards as PDF files.
 
 ## Technologies Used
 
 | Technology | Purpose |
 |---|---|
 | Java (JDK 25) | Core application development |
-| Java Swing | Desktop GUI development |
-| PostgreSQL | Relational database management |
+| Java Swing | Desktop GUI |
+| PostgreSQL | Relational database |
 | JDBC | Database connectivity |
-| Maven | Dependency and project management |
-| JFreeChart | Graphical data visualization |
-| JasperReports 7.0.8 | Report generation |
-| FlatLaf | Swing UI look and feel |
+| Maven | Dependency management |
+| JFreeChart | Data visualization |
+| JasperReports 7.0.8 | PDF report generation |
+| FlatLaf | Swing look and feel |
+| Apache Commons BeanUtils | Java bean property access |
 | Eclipse IDE | Development environment |
 
 ## Project Structure
 
 ```text
-StudentManagementSystem/
+MSTutorials/
 │
 ├── src/
 │   ├── com/
@@ -105,9 +109,10 @@ StudentManagementSystem/
 │   │       │   └── ThemeManager.java
 │   │       │
 │   │       ├── report/
+│   │       │   ├── ReportData.java
 │   │       │   ├── ReportGenerator.java
-│   │       │   ├── ReportService.java
-│   │       │   └── ReportData.java
+│   │       │   ├── ReportGeneratorInterface.java
+│   │       │   └── ReportService.java
 │   │       │
 │   │       ├── App.java
 │   │       ├── MainFrame.java
@@ -147,8 +152,6 @@ StudentManagementSystem/
 └── README.md
 ```
 
-*Note: The structure illustrates the current and planned ideas. The report package and report-generation classes are planned until implemented.*
-
 ## Setup & Installation
 
 ### Prerequisites
@@ -156,40 +159,47 @@ StudentManagementSystem/
 - PostgreSQL
 - Apache Maven
 - Eclipse IDE or another Java IDE
-- Jaspersoft Studio
+- Jaspersoft Studio 7.0.8
 
 ### Steps to Run
 
-1. **Clone the repository:**
+1. Clone the repository:
 
    ```bash
-   git clone https://github.com/YOUR_GITHUB_USERNAME/YOUR_REPOSITORY.git
+   git clone https://github.com/INDIAN123456890/MSTutorials.git
    ```
 
 2. Open the project in Eclipse.
 3. Import it as an **Existing Maven Project**.
-4. Configure PostgreSQL and create the required database and student table using `Database_Setup.txt`.
-5. Configure database credentials using the connection settings expected by `DatabaseConnection.java`.
+4. Configure PostgreSQL and create the database and student table using `Database_Setup.txt`.
+5. Configure database credentials according to `DatabaseConnection.java`.
 6. Allow Maven to download and resolve project dependencies.
 7. Run `App.java` to launch the application.
 
 ## Database Configuration
 
-Make sure PostgreSQL is running and the required database and table have been created.
+The application uses PostgreSQL for storing student records.
 
-Keep database credentials private.
+- Make sure PostgreSQL is running.
+- Create the required database and table using `Database_Setup.txt`.
+- Configure the database credentials locally.
+- Keep database credentials private and never commit `.env` or other files containing secrets.
 
 ## Report Generation
 
-The project uses JasperReports 7.0.8 for the planned report-card generation functionality.
+The application uses JasperReports 7.0.8 to generate individual student report cards.
 
-The report template is maintained under:
+The JRXML template is maintained at:
 
 ```text
 src/reports/StudentReport.jrxml
 ```
 
-The template will be populated with student information retrieved from the database and exported as a PDF once the report-generation implementation is completed.
+The report module separates responsibilities into:
+- `ReportData` – holds student information for reports.
+- `ReportGeneratorInterface` – defines the report generation contract.
+- `ReportGenerator` – compiles, fills, and exports reports.
+- `ReportService` – converts application data into report data and coordinates generation.
 
 ## Author
 

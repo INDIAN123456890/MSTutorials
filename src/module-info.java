@@ -10,4 +10,6 @@ module MSTutorials {
 	requires org.jfree.jfreechart;
 	requires io.github.cdimascio.dotenv.java;
 	requires com.formdev.flatlaf;
+	requires net.sf.jasperreports.core;
+	exports com.msproject.report;
 }

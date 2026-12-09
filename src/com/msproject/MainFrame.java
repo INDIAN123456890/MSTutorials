@@ -13,6 +13,8 @@ import javax.swing.JTabbedPane;
 import com.msproject.chatbot.ChatbotLauncher;
 import com.msproject.customization.ThemeColors;
 import com.msproject.customization.ThemeManager;
+import com.msproject.report.ReportGenerator;
+import com.msproject.report.ReportService;
 
 public class MainFrame extends JFrame {
 	
@@ -29,6 +31,7 @@ public class MainFrame extends JFrame {
 	private JSplitPane split;
 	private JScrollPane scroll;
 	private ChatbotLauncher chatbotLauncher;
+	private ReportService reportService;
 	
 	public MainFrame() {
 		
@@ -68,8 +71,12 @@ public class MainFrame extends JFrame {
 		menu = new MenuBar(tm);
 		tie = new TableImageExporter();
 		
+		// Jasper Report service
+		reportService = new ReportService(new ReportGenerator());
+		
 		menu.setRefreshDashboard(dp);
 		menu.setTableExporter(tie);
+		menu.setReportService(reportService);
 		
 		leftSide.setButtonListener(rightSide);
 		

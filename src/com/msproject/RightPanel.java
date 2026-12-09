@@ -155,6 +155,33 @@ public class RightPanel extends JPanel implements buttonClickListener,RowFilterI
 	public JTable getDataTable() {
 		return this.dataTable;
 	}
+	
+	// Jasper Report data sending
+	public TableData getSelectedStudent() {
+	
+	    int selectedRow = dataTable.getSelectedRow();
+	
+	    if (selectedRow == -1) {
+	        return null;
+	    }
+	
+	    // Convert view index to model index because sorting/filtering is enabled.
+	    int modelRow = dataTable.convertRowIndexToModel(selectedRow);
+	
+	    return new TableData(
+	        Integer.parseInt(model.getValueAt(modelRow, 0).toString()),
+	        model.getValueAt(modelRow, 1).toString(),
+	        model.getValueAt(modelRow, 2).toString(),
+	        model.getValueAt(modelRow, 3).toString(),
+	        Integer.parseInt(model.getValueAt(modelRow, 4).toString()),
+	        Integer.parseInt(model.getValueAt(modelRow, 5).toString()),
+	        Integer.parseInt(model.getValueAt(modelRow, 6).toString()),
+	        Integer.parseInt(model.getValueAt(modelRow, 7).toString()),
+	        Integer.parseInt(model.getValueAt(modelRow, 8).toString()),
+	        Integer.parseInt(model.getValueAt(modelRow, 9).toString())
+	    );
+	}
+
 
 	private void submitDatabase(DatabaseInterface di) {
 		

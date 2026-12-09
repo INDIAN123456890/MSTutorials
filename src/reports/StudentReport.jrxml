@@ -1,15 +1,214 @@
 <!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
-<jasperReport name="StudentReport" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="f2ecc95d-2862-4a6e-956d-3ef79dbf2922">
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
-	<query language="sql"><![CDATA[]]></query>
-	<background splitType="Stretch"/>
-	<title height="79" splitType="Stretch"/>
-	<pageHeader height="35" splitType="Stretch"/>
-	<columnHeader height="61" splitType="Stretch"/>
+<jasperReport name="StudentReport2" language="java" columnCount="1" pageWidth="842" pageHeight="595" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="6f69dce9-5baf-4e9d-a5e7-0166a7358d58">
+	<parameter name="SCHOOL_NAME" class="java.lang.String">
+		<defaultValueExpression><![CDATA["STUDENT MANAGEMENT SYSTEM"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SCHOOL_ADDRESS" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Academic Performance Report"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="ACADEMIC_YEAR" class="java.lang.String">
+		<defaultValueExpression><![CDATA["2026 - 2027"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="REPORT_DATE" class="java.lang.String">
+		<defaultValueExpression><![CDATA[new java.text.SimpleDateFormat("dd-MM-yyyy").format(new java.util.Date())]]></defaultValueExpression>
+	</parameter>
+	<field name="id" class="java.lang.Integer"/>
+	<field name="firstName" class="java.lang.String"/>
+	<field name="lastName" class="java.lang.String"/>
+	<field name="std" class="java.lang.String"/>
+	<field name="engMarks" class="java.lang.Integer"/>
+	<field name="mathMarks" class="java.lang.Integer"/>
+	<field name="sciMarks" class="java.lang.Integer"/>
+	<field name="socMarks" class="java.lang.Integer"/>
+	<field name="marMarks" class="java.lang.Integer"/>
+	<field name="hinMarks" class="java.lang.Integer"/>
+	<variable name="TOTAL_MARKS" class="java.lang.Integer">
+		<expression><![CDATA[
+            $F{engMarks} + $F{mathMarks} + $F{sciMarks}
+            + $F{socMarks} + $F{marMarks} + $F{hinMarks}
+        ]]></expression>
+	</variable>
+	<variable name="PERCENTAGE" class="java.lang.Double">
+		<expression><![CDATA[
+            $V{TOTAL_MARKS} / 6.0
+        ]]></expression>
+	</variable>
+	<variable name="RESULT" class="java.lang.String">
+		<expression><![CDATA[
+            ($F{engMarks} < 35 || $F{mathMarks} < 35
+            || $F{sciMarks} < 35 || $F{socMarks} < 35
+            || $F{marMarks} < 35 || $F{hinMarks} < 35)
+            ? "FAIL" : "PASS"
+        ]]></expression>
+	</variable>
+	<variable name="GRADE" class="java.lang.String">
+		<expression><![CDATA[
+            $V{RESULT}.equals("FAIL") ? "F" :
+            $V{PERCENTAGE} >= 90 ? "A+" :
+            $V{PERCENTAGE} >= 80 ? "A" :
+            $V{PERCENTAGE} >= 70 ? "B" :
+            $V{PERCENTAGE} >= 60 ? "C" :
+            $V{PERCENTAGE} >= 50 ? "D" : "E"
+        ]]></expression>
+	</variable>
+	<title height="120">
+		<element kind="staticText" uuid="6a34a6b0-9c3a-46d2-aab2-19650d0c131d" x="0" y="0" width="802" height="32" forecolor="#FFFFFF" backcolor="#3300FF" mode="Opaque" fontName="Times New Roman" fontSize="24.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[STUDENT MANAGEMENT SYSTEM]]></text>
+		</element>
+		<element kind="textField" uuid="6fbe7a8a-d64e-4473-8d15-fcdba55ab3c8" x="0" y="32" width="802" height="28" forecolor="#FFFFFF" backcolor="#3300FF" mode="Opaque" fontName="Times New Roman" fontSize="19.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA[$P{SCHOOL_NAME}]]></expression>
+		</element>
+		<element kind="textField" uuid="c1d97d84-b605-48a4-913c-13ffe7db4dca" x="0" y="60" width="802" height="25" forecolor="#FFFFFF" backcolor="#3300FF" mode="Opaque" fontName="Times New Roman" fontSize="14.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA[$P{SCHOOL_ADDRESS}]]></expression>
+		</element>
+		<element kind="staticText" uuid="090f208e-44d2-4b61-b328-afc52f9c8e0f" x="0" y="85" width="802" height="35" backcolor="#9BEB6A" mode="Opaque" fontName="Times New Roman" fontSize="18.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[STUDENT REPORT CARD]]></text>
+		</element>
+	</title>
+	<pageHeader height="105">
+		<element kind="staticText" uuid="c95b37a9-f5e0-4210-98a6-2e254c7097f1" x="0" y="0" width="802" height="25" backcolor="#9BEB6A" mode="Opaque" fontSize="13.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[   STUDENT DETAILS]]></text>
+		</element>
+		<element kind="staticText" uuid="5f3f95c2-2b4a-452d-9977-6c6e32dcc208" x="20" y="35" width="120" height="20">
+			<text><![CDATA[Student Name:]]></text>
+		</element>
+		<element kind="textField" uuid="9c1e3366-51e0-452e-b5c7-8f59a606cdca" x="145" y="35" width="260" height="20">
+			<expression><![CDATA[$F{firstName} + " " + $F{lastName}]]></expression>
+		</element>
+		<element kind="staticText" uuid="760ecebe-384e-4000-bc84-31f5dd3f5df7" x="440" y="35" width="100" height="20">
+			<text><![CDATA[Student ID:]]></text>
+		</element>
+		<element kind="textField" uuid="7a96d37d-4016-4f42-a6f2-1034df98c37a" x="545" y="35" width="180" height="20">
+			<expression><![CDATA[$F{id}]]></expression>
+		</element>
+		<element kind="staticText" uuid="11c0cb7d-6a96-4941-a389-46cfeaf8c454" x="20" y="65" width="120" height="20">
+			<text><![CDATA[Standard:]]></text>
+		</element>
+		<element kind="textField" uuid="77537fa5-fb21-4737-ba2b-0407bde75775" x="145" y="65" width="260" height="20">
+			<expression><![CDATA[$F{std}]]></expression>
+		</element>
+		<element kind="staticText" uuid="527a3413-89b4-4dff-8086-78f28618f6c0" x="440" y="65" width="100" height="20">
+			<text><![CDATA[Academic Year:]]></text>
+		</element>
+		<element kind="textField" uuid="b31c1af3-ad41-456a-a4d4-cde383c8c97d" x="545" y="65" width="180" height="20">
+			<expression><![CDATA[$P{ACADEMIC_YEAR}]]></expression>
+		</element>
+	</pageHeader>
+	<columnHeader height="55">
+		<element kind="staticText" uuid="6b7566a6-3fd0-4c27-8003-c6036e54b8f1" x="0" y="0" width="802" height="25" backcolor="#9BEB6A" mode="Opaque" fontSize="13.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[   SUBJECT-WISE PERFORMANCE]]></text>
+		</element>
+		<element kind="staticText" uuid="645efdeb-f409-43f2-b9c1-8343f65069eb" x="0" y="30" width="350" height="25" backcolor="#D9EAD3" mode="Opaque" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Subject]]></text>
+		</element>
+		<element kind="staticText" uuid="9b9e90d1-e177-4990-a483-c34ca7b31e05" x="350" y="30" width="226" height="25" backcolor="#D9EAD3" mode="Opaque" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Maximum Marks]]></text>
+		</element>
+		<element kind="staticText" uuid="c726c630-5b4c-4c8a-9248-9efe43c90afc" x="576" y="30" width="226" height="25" backcolor="#D9EAD3" mode="Opaque" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Obtained Marks]]></text>
+		</element>
+	</columnHeader>
 	<detail>
-		<band height="125" splitType="Stretch"/>
+		<band height="180">
+			<element kind="staticText" uuid="60016687-f1d1-4cce-a87d-eed4f2d00f33" x="0" y="0" width="350" height="25">
+				<text><![CDATA[English]]></text>
+			</element>
+			<element kind="staticText" uuid="a073ac62-59d9-48b8-b300-a972aef6e501" x="350" y="0" width="226" height="25" hTextAlign="Center">
+				<text><![CDATA[100]]></text>
+			</element>
+			<element kind="textField" uuid="76f21670-6cac-418e-a3d6-1de7b88e3214" x="576" y="0" width="226" height="25" hTextAlign="Center">
+				<expression><![CDATA[$F{engMarks}]]></expression>
+			</element>
+			<element kind="staticText" uuid="11499ea2-fee4-4f98-b7d3-0fbb3439f1b2" x="0" y="30" width="350" height="25">
+				<text><![CDATA[Mathematics]]></text>
+			</element>
+			<element kind="staticText" uuid="8d6b4812-8675-4a29-8ceb-4f9f3ee4bd04" x="350" y="30" width="226" height="25" hTextAlign="Center">
+				<text><![CDATA[100]]></text>
+			</element>
+			<element kind="textField" uuid="3784c048-7e01-4f01-b928-6a821446ed89" x="576" y="30" width="226" height="25" hTextAlign="Center">
+				<expression><![CDATA[$F{mathMarks}]]></expression>
+			</element>
+			<element kind="staticText" uuid="b586f584-848b-46fc-aa4f-4eea904afa7c" x="0" y="60" width="350" height="25">
+				<text><![CDATA[Science]]></text>
+			</element>
+			<element kind="staticText" uuid="f0e9cb21-7011-42c1-b7da-daf8ed6e154d" x="350" y="60" width="226" height="25" hTextAlign="Center">
+				<text><![CDATA[100]]></text>
+			</element>
+			<element kind="textField" uuid="26918104-35e2-4dfd-8739-b73b9c901df7" x="576" y="60" width="226" height="25" hTextAlign="Center">
+				<expression><![CDATA[$F{sciMarks}]]></expression>
+			</element>
+			<element kind="staticText" uuid="7ed17674-b5c1-4ec4-9107-0c5b32a77109" x="0" y="90" width="350" height="25">
+				<text><![CDATA[Social Studies]]></text>
+			</element>
+			<element kind="staticText" uuid="ec9cd62e-5447-49f5-83d9-d8b6bf84fa85" x="350" y="90" width="226" height="25" hTextAlign="Center">
+				<text><![CDATA[100]]></text>
+			</element>
+			<element kind="textField" uuid="b1b72937-9dc2-4d9d-8f25-68b84ff5fdde" x="576" y="90" width="226" height="25" hTextAlign="Center">
+				<expression><![CDATA[$F{socMarks}]]></expression>
+			</element>
+			<element kind="staticText" uuid="fe6977d7-3c35-488e-8656-77372d26ab3b" x="0" y="120" width="350" height="25">
+				<text><![CDATA[Marathi]]></text>
+			</element>
+			<element kind="staticText" uuid="f5888277-9542-40d9-907e-5efed4183e50" x="350" y="120" width="226" height="25" hTextAlign="Center">
+				<text><![CDATA[100]]></text>
+			</element>
+			<element kind="textField" uuid="a739faf9-0600-4e6b-99b4-991a02674690" x="576" y="120" width="226" height="25" hTextAlign="Center">
+				<expression><![CDATA[$F{marMarks}]]></expression>
+			</element>
+			<element kind="staticText" uuid="5b26c777-237c-4511-84cd-11f689dcf684" x="0" y="150" width="350" height="25">
+				<text><![CDATA[Hindi]]></text>
+			</element>
+			<element kind="staticText" uuid="b2e50001-4c4f-4532-b901-02d4db93607d" x="350" y="150" width="226" height="25" hTextAlign="Center">
+				<text><![CDATA[100]]></text>
+			</element>
+			<element kind="textField" uuid="033db53e-09df-42ac-abd2-70c939165e0c" x="576" y="150" width="226" height="25" hTextAlign="Center">
+				<expression><![CDATA[$F{hinMarks}]]></expression>
+			</element>
+		</band>
 	</detail>
-	<columnFooter height="45" splitType="Stretch"/>
-	<pageFooter height="54" splitType="Stretch"/>
-	<summary height="42" splitType="Stretch"/>
+	<pageFooter height="25">
+		<element kind="textField" uuid="c6331ad9-3773-44da-8102-66af6ae89a7c" x="0" y="0" width="400" height="20">
+			<expression><![CDATA["Generated on: " + $P{REPORT_DATE}]]></expression>
+		</element>
+		<element kind="textField" uuid="1f8765f8-6ab2-496d-8103-b98211195cd0" x="650" y="0" width="152" height="20" hTextAlign="Right">
+			<expression><![CDATA["Page " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+	<summary height="190">
+		<element kind="staticText" uuid="a300ca59-2845-4894-b5be-4065d351a10f" x="0" y="0" width="802" height="25" backcolor="#9BEB6A" mode="Opaque" fontSize="13.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[   RESULT SUMMARY]]></text>
+		</element>
+		<element kind="staticText" uuid="162221cf-e733-4e15-98f6-75ae8c03f693" x="20" y="40" width="130" height="22">
+			<text><![CDATA[Total Marks:]]></text>
+		</element>
+		<element kind="textField" uuid="1dd5b801-d653-4bff-a8e4-7a6fd0542b84" x="155" y="40" width="150" height="22">
+			<expression><![CDATA[$V{TOTAL_MARKS} + " / 600"]]></expression>
+		</element>
+		<element kind="staticText" uuid="ea2f075b-fb13-4d0d-aead-a529de68943c" x="400" y="40" width="130" height="22">
+			<text><![CDATA[Percentage:]]></text>
+		</element>
+		<element kind="textField" uuid="65a1366e-dfcd-4dc1-8925-8792af09db98" x="535" y="40" width="150" height="22" pattern="#,##0.00'%'">
+			<expression><![CDATA[$V{PERCENTAGE}]]></expression>
+		</element>
+		<element kind="staticText" uuid="baea1cf8-c9bb-4117-a087-c76d36657e66" x="20" y="75" width="130" height="22">
+			<text><![CDATA[Grade:]]></text>
+		</element>
+		<element kind="textField" uuid="06ef674a-50e5-47ee-b045-feacfdac43ee" x="155" y="75" width="150" height="22" bold="true">
+			<expression><![CDATA[$V{GRADE}]]></expression>
+		</element>
+		<element kind="staticText" uuid="4c5cd13d-9591-4240-bc3e-57cc5e0624ef" x="400" y="75" width="130" height="22">
+			<text><![CDATA[Final Result:]]></text>
+		</element>
+		<element kind="textField" uuid="f2ab424a-e6ea-426d-9ecf-503d99fada8f" x="535" y="75" width="150" height="22" bold="true">
+			<expression><![CDATA[$V{RESULT}]]></expression>
+		</element>
+		<element kind="line" uuid="fbf3030f-67db-43ba-b781-f6a17bd9bf8c" x="40" y="145" width="180" height="1"/>
+		<element kind="staticText" uuid="1042f10c-dbe8-48a5-8759-e370f79d47fa" x="40" y="150" width="180" height="20" hTextAlign="Center">
+			<text><![CDATA[Class Teacher]]></text>
+		</element>
+		<element kind="line" uuid="38008cdb-49de-419f-9e72-69381ac72384" x="580" y="145" width="180" height="1"/>
+		<element kind="staticText" uuid="c48fdf9e-8e17-4c4d-aaa0-73b81635f9e4" x="580" y="150" width="180" height="20" hTextAlign="Center">
+			<text><![CDATA[Parents]]></text>
+		</element>
+	</summary>
 </jasperReport>

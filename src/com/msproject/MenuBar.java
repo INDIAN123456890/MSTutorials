@@ -20,8 +20,9 @@ import javax.swing.KeyStroke;
 import javax.swing.UIManager;
 import javax.swing.border.Border;
 
-import com.msproject.customization.ThemeColors;
+//import com.msproject.customization.ThemeColors; Not used currently, if wanted can be used
 import com.msproject.customization.ThemeManager;
+import com.msproject.report.ReportService;
 
 public class MenuBar extends JMenuBar implements DisplayControls{
 
@@ -40,6 +41,8 @@ public class MenuBar extends JMenuBar implements DisplayControls{
 	private int previousDividerLocation = 280;
 	private int result;
 	private ThemeManager tm;
+	private ReportService reportService;
+	private JMenuItem generateReport;
 	
 	public MenuBar(ThemeManager tm) {
 		this.tm = tm;
@@ -65,9 +68,10 @@ public class MenuBar extends JMenuBar implements DisplayControls{
 		dashBut = new JMenu("Dashboard/Export");
 		settings = new JMenu("UI Settings");
 		
-		// Dashboard/Export implementations
+		//Dashboard/Export implementations
 		refresh = new JMenuItem("Refresh the Dashboard!");
 		export = new JMenuItem("Export the Student Record!");
+		generateReport = new JMenuItem("Generate Student Report Card");
 //		refresh.setMnemonic(KeyEvent.VK_R);
 //		setMnemonic is for JMenu whereas setAccelerator is for JMenuItems
 		refresh.setAccelerator(
@@ -79,36 +83,15 @@ public class MenuBar extends JMenuBar implements DisplayControls{
 			    KeyStroke.getKeyStroke(KeyEvent.VK_E, KeyEvent.CTRL_DOWN_MASK)
 		);
 		
+		generateReport.setAccelerator(
+				KeyStroke.getKeyStroke(KeyEvent.VK_G, KeyEvent.CTRL_DOWN_MASK)
+		);
+		
 		dashBut.add(refresh);
 		dashBut.add(export);
+		dashBut.add(generateReport);
 		
-		refresh.addActionListener(e -> {
-			if (rd!= null) {
-				rd.refreshDashboard();
-			}
-		});
-		
-		export.addActionListener(e -> {
-			if (tei != null && rp!= null) {
-//				JTable table = rp.getDataTable();
-//				System.out.println("Table: " + table);
-//				System.out.println("Width: " + table.getWidth());
-//				System.out.println("Height: " + table.getHeight());
-//				System.out.println("Rows: " + table.getRowCount());
-				JFileChooser chooser = new JFileChooser();
-				chooser.setSelectedFile(new File("Student_Report.png"));
-				result = chooser.showSaveDialog(this);
-				
-				if (result == JFileChooser.APPROVE_OPTION) {
-					File file = chooser.getSelectedFile();
-					tei.exportTable(rp.getDataTable(), file, "png");
-				}
-				
-			}
-			else {
-				JOptionPane.showMessageDialog(null, "Student Report Not Created", "Report Creation Message", JOptionPane.ERROR_MESSAGE, null);
-			}
-		});
+		setDashButActionListener();
 		
 		// Display Implementations
 		leftSideEnabler = new JCheckBoxMenuItem("Disable Data Insertion");
@@ -140,6 +123,10 @@ public class MenuBar extends JMenuBar implements DisplayControls{
 	
 	public void setTableExporter(TableExporterInterface tei) {
 		this.tei = tei;
+	}
+	
+	public void setReportService(ReportService reportService) {
+	    this.reportService = reportService;
 	}
 	
 	@Override
@@ -213,6 +200,57 @@ public class MenuBar extends JMenuBar implements DisplayControls{
 		split.revalidate();
 		split.repaint();
 		
+	}
+	
+	private void setDashButActionListener() {
+		
+		refresh.addActionListener(e -> {
+			if (rd!= null) {
+				rd.refreshDashboard();
+			}
+		});
+		
+		export.addActionListener(e -> {
+			if (tei != null && rp!= null) {
+//				JTable table = rp.getDataTable();
+//				System.out.println("Table: " + table);
+//				System.out.println("Width: " + table.getWidth());
+//				System.out.println("Height: " + table.getHeight());
+//				System.out.println("Rows: " + table.getRowCount());
+				JFileChooser chooser = new JFileChooser();
+				chooser.setSelectedFile(new File("Student_Report.png"));
+				result = chooser.showSaveDialog(this);
+				
+				if (result == JFileChooser.APPROVE_OPTION) {
+					File file = chooser.getSelectedFile();
+					tei.exportTable(rp.getDataTable(), file, "png");
+				}
+				
+			}
+			else {
+				JOptionPane.showMessageDialog(null, "Student Report Not Created", "Report Creation Message", JOptionPane.ERROR_MESSAGE, null);
+			}
+		});
+		
+		generateReport.addActionListener(e -> {
+
+		    if (reportService == null || rp == null) {
+		        JOptionPane.showMessageDialog(this, "Report service is not initialized!",
+		            "Report Generation", JOptionPane.ERROR_MESSAGE);
+		        return;
+		    }
+
+		    TableData selectedStudent = rp.getSelectedStudent();
+
+		    if (selectedStudent == null) {
+		        JOptionPane.showMessageDialog(this, "Please select a student from the table first.",
+		            "No Student Selected", JOptionPane.WARNING_MESSAGE);
+		        return;
+		    }
+
+		    reportService.generateStudentReport(selectedStudent);
+
+		});
 	}
 	
 }
